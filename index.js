@@ -8,7 +8,7 @@ const firmRoutes = require('./routes/firmRoutes')
 const productRouters = require('./routes/productRoutes')
 const path = require('path')
 const app = express()
-const port = 4000;
+const port = process.env.PORT || 4000;
 
 dotEnv.config();
  
@@ -24,6 +24,6 @@ app.use('/product',productRouters)
 app.use('/uploads',express.static('uploads'))
 app.listen(port, () => console.log(`Server started run at ${port}!`));
 
-app.use('/home',(req,res)=>{
+app.use('/',(req,res)=>{
     res.send("<h1>Welcome to Neo Bite</h1>")
 })
