@@ -13,7 +13,7 @@ const vendorRegister = async(req,res)=>{
     try{
         const vendorEmail = await Vendor.findOne({email})
         if(vendorEmail){
-            return res.status(400).json("email already taken")
+            return res.status(400).json({message:"email already taken"})
         }
         const hashedPassword = await bcrypt.hash(password,10)
 
@@ -24,7 +24,7 @@ const vendorRegister = async(req,res)=>{
         });
         await newVendor.save()
         res.status(201).json({
-            message:"vendor registor succesfully"
+            message:"vendor registere succesfully"
         })
         console.log('registored')
 

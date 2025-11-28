@@ -7,6 +7,7 @@ const bodyParser = require('body-parser')
 const firmRoutes = require('./routes/firmRoutes')
 const productRouters = require('./routes/productRoutes')
 const path = require('path')
+const cors = require('cors')
 const app = express()
 const port = process.env.PORT || 4000;
 
@@ -16,7 +17,8 @@ mongoose.connect(process.env.MONGO_URI)
 .then(()=>{console.log("MongoDB connected")})
 .catch((e)=>{ console.log("database is not connected",e);})
 
-
+app.use(cors())
+app.use(express.json())
 app.use(bodyParser.json());
 app.use('/vendor',vendorroutes)
 app.use('/firm',firmRoutes)
